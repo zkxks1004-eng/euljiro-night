@@ -34,8 +34,8 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
 .streak{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px}
 .streak .chev{color:var(--off);font-weight:700}
 .iconbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:12px}
-.bell{position:relative}
-.bell::after{content:"";position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--skyText)}
+.iconbtn.spin svg{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* 홈 히어로 */
 .hero{position:relative;border-radius:28px;padding:24px 22px 22px;min-height:206px;overflow:hidden;background-color:var(--sky2);
@@ -129,7 +129,8 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
 .ct-link{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--sky3)}
 .opt .info{flex:none;font-size:12.5px;font-weight:700;color:var(--sub2);background:var(--card);border-radius:999px;padding:6px 10px}
 .opt .tag{white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:var(--skyText);background:var(--sky3);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-.bottom{margin-top:auto;padding-top:12px}
+.bottom{margin-top:auto;padding-top:20px;position:sticky;bottom:0;z-index:5;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px);
+  background:linear-gradient(to bottom,rgba(242,244,247,0),var(--bg) 22px)}
 
 /* 결과 */
 .center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:6px}
@@ -469,7 +470,30 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
     if (!was) { var ok = $('ok-' + k); ok.classList.remove('ready'); void ok.offsetWidth; ok.classList.add('ready'); }
   }
 
+  /* 방문 기록: 화면을 넘길 때마다 기록을 쌓아 휴대폰 뒤로 가기·밀어서 뒤로가 이전 화면으로 돌아가게 함 */
+  var D = 0, sheetOpen = false, pending = null;
+  var BASE = location.pathname + location.search;
+  history.replaceState({s:'home', d:0}, '', BASE);
+  function nav(s){
+    if (s === cur) return;
+    D++; history.pushState({s:s, d:D}, '', BASE + (s === 'home' ? '' : '#' + s));
+    go(s);
+  }
+  function navBack(fallback){ if (D > 0) history.back(); else go(fallback); }
+  function toHomeThen(s){
+    if (D > 0) { pending = s; history.go(-D); }
+    else if (s) nav(s); else go('home');
+  }
+  window.addEventListener('popstate', function(e){
+    var stt = e.state || {s:'home', d:0};
+    D = stt.d || 0;
+    if (sheetOpen) { sheetOpen = false; hideSheet(); if (stt.s === cur) return; }
+    go(stt.s || 'home');
+    if (pending) { var nx = pending; pending = null; setTimeout(function(){ nav(nx); }, 0); }
+  });
+
   function openSheet(html){
+    if (!sheetOpen) { D++; history.pushState({s:cur, d:D, sheet:1}, '', location.href); sheetOpen = true; }
     var sh = $('sheet'), d = $('dim');
     sh.innerHTML = '<div class="grab"></div>' + html;
     sh.hidden = false; d.hidden = false;
@@ -477,7 +501,8 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
     sh.scrollTop = 0;
     var f = sh.querySelector('input') || sh.querySelector('h3'); if (f) { if (f.tagName === 'H3') f.setAttribute('tabindex', '-1'); setTimeout(function(){ f.focus({preventScroll:true}); }, 280); }
   }
-  function closeSheet(){
+  function closeSheet(){ if (sheetOpen) history.back(); }
+  function hideSheet(){
     var sh = $('sheet'), d = $('dim');
     sh.classList.remove('show'); d.classList.remove('show');
     setTimeout(function(){ sh.hidden = true; d.hidden = true; }, 280);
@@ -575,7 +600,7 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
         btn.disabled = false;
         if (!j.ok) { toast('보내지 못했어요. 다시 눌러 주세요.'); renderDone(); return; }
         st.voters = j.voters; buzz([12, 40, 12]); confetti(btn); toast('투표를 보냈어요');
-        setTimeout(function(){ go('all'); }, calm ? 0 : 550);
+        setTimeout(function(){ toHomeThen('all'); }, calm ? 0 : 550);
       }).catch(function(){ btn.disabled = false; renderDone(); toast('보내지 못했어요. 인터넷 연결을 확인해 주세요.'); });
   }
 
@@ -591,15 +616,20 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
       if (!v) { $('name-in').focus(); return; }
       st.name = v; save(); closeSheet(); renderDone(); if (askName._after) setTimeout(askName._after, 300); return;
     }
-    if ((t = e.target.closest('[data-go]'))) { go(t.dataset.go); return; }
+    if ((t = e.target.closest('.back[data-go]'))) { navBack(t.dataset.go); return; }
+    if ((t = e.target.closest('[data-go]'))) { toHomeThen(null); return; }
     if ((t = e.target.closest('.todo'))) { var on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', String(on)); st.todo[t.id] = on; save(); return; }
   });
-  $('start').addEventListener('click', function(){ go('r1'); });
-  $('row-all').addEventListener('click', function(){ go('all'); });
-  $('ok-r1').addEventListener('click', function(){ go('r2'); });
-  $('ok-r2').addEventListener('click', function(){ go('done'); });
+  $('start').addEventListener('click', function(){ nav('r1'); });
+  $('row-all').addEventListener('click', function(){ nav('all'); });
+  $('ok-r1').addEventListener('click', function(){ nav('r2'); });
+  $('ok-r2').addEventListener('click', function(){ nav('done'); });
   $('send').addEventListener('click', send);
-  $('refresh').addEventListener('click', loadVotes);
+  $('refresh').addEventListener('click', function(){
+    var r = $('refresh'); if (r.classList.contains('spin')) return;
+    r.classList.add('spin'); buzz(6);
+    loadVotes().then(function(){ setTimeout(function(){ r.classList.remove('spin'); }, 500); toast('최신 선택을 불러왔어요'); });
+  });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !$('sheet').hidden) closeSheet();
     if (e.key === 'Enter' && e.target.id === 'name-in') $('name-ok').click();
