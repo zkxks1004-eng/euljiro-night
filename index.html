@@ -127,6 +127,9 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
 .info-list b{font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:12.5px;font-weight:600;border:1.2px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--sub2)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ct-link.map{background:var(--opt);color:var(--ink)}
+.walk{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:var(--skyText);padding:2px 0}
 .ct-link{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--sky3)}
 .opt .info{flex:none;font-size:12.5px;font-weight:700;color:var(--sub2);background:var(--card);border-radius:999px;padding:6px 10px}
 .opt .tag{white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:var(--skyText);background:var(--sky3);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
@@ -364,44 +367,44 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
   };
   var P = {
     r1: [
-      {id:'ilgwangsa', alias:'ilgwangsa_euljiro', name:'일광사', tag:'추천', icon:'meat', kind:'고기', land:'을지로4가', score:4.9, cnt:179, price:'저녁 1~2만원', est:30000,
+      {id:'ilgwangsa', lat:37.567112, lon:126.997587, alias:'ilgwangsa_euljiro', name:'일광사', tag:'추천', icon:'meat', kind:'고기', land:'을지로4가', score:4.9, cnt:179, price:'저녁 1~2만원', est:30000,
         quote:'육즙 가득한 목살과 감각적인 음악이 있는 고깃집', desc:'입에서 터지는 육즙 가득한 목살과 담백한 삼겹살',
         menus:[['목살 180g','18,000원'],['일광사 하이볼','6,000원'],['한 판 720g','72,000원']],
         hours:'월~토 17:00~22:30 · 라스트오더 21:30 · 일요일 휴무', station:'을지로4가역·을지로3가역', tags:['최대 4명 예약','예약금 0원','콜키지 5,000원'],
         caution:'4명이 최대 예약 인원이라 딱 맞아요.'},
-      {id:'hoikwan', alias:'hoikwan_grillbar', name:'을지로회관', tag:'분위기', icon:'grill', kind:'소·양 그릴바', land:'을지로3가', score:4.7, cnt:507, price:'저녁 1~4만원', est:35000,
+      {id:'hoikwan', lat:37.563902, lon:126.990464, alias:'hoikwan_grillbar', name:'을지로회관', tag:'분위기', icon:'grill', kind:'소·양 그릴바', land:'을지로3가', score:4.7, cnt:507, price:'저녁 1~4만원', est:35000,
         quote:'을지로에 숨겨진 분위기 좋은 프리미엄 그릴 바', desc:'음식과 술을 정성스럽게 준비한 프리미엄 그릴바',
         menus:[], hours:'월~금 17:00~23:00 · 일요일 휴무', station:'을지로3가역·충무로역', tags:['최대 10명 예약','예약금 0원','노키즈존'],
         caution:'양갈비 위주라 1인 예산이 조금 더 나올 수 있어요.'},
-      {id:'bluerooftown', alias:'bluerooftown5', name:'청기와타운 을지로점', tag:'힙한 갈비', icon:'meat', kind:'갈비', land:'을지로입구', score:4.7, cnt:636, price:'저녁 2~3만원', est:30000,
+      {id:'bluerooftown', lat:37.565856, lon:126.983702, alias:'bluerooftown5', name:'청기와타운 을지로점', tag:'힙한 갈비', icon:'meat', kind:'갈비', land:'을지로입구', score:4.7, cnt:636, price:'저녁 2~3만원', est:30000,
         quote:'힙하고 캐주얼한 감성이 돋보이는 갈비 맛집', desc:'LA 한인타운 감성 인테리어의 갈비집',
         menus:[], hours:'매일 11:30~22:00 · 라스트오더 21:15', station:'을지로입구역·종각역', tags:['단체 예약','콜키지 프리'],
         caution:'을지로입구 쪽이라 2차까지 10분쯤 걸어요.'},
-      {id:'sooksungdo', alias:'sooksungdo', name:'숙성도 을지로점', tag:'유명', icon:'meat', kind:'돼지고기', land:'을지로3가', score:4.6, cnt:1599, price:'저녁 2~4만원', est:40000,
+      {id:'sooksungdo', lat:37.56559, lon:126.989434, alias:'sooksungdo', name:'숙성도 을지로점', tag:'유명', icon:'meat', kind:'돼지고기', land:'을지로3가', score:4.6, cnt:1599, price:'저녁 2~4만원', est:40000,
         quote:'대한민국 돼지고기의 정점, 프리미엄 교차숙성 구이', desc:'교차숙성으로 유명한 돼지고기 맛집',
         menus:[], hours:'매일 11:30~22:30 · 라스트오더 21:50', station:'을지로3가역·종로3가역', tags:['웨이팅','대기공간','주차'],
         caution:'캐치테이블 웨이팅으로 운영해서 줄을 서야 할 수 있어요.'},
-      {id:'nockzi', alias:'nockzi_jongno', name:'녹지 종로', tag:'청계천 뷰', icon:'grill', kind:'양갈비·소고기', land:'종각', score:4.8, cnt:1926, price:'저녁 3~5만원', est:50000,
+      {id:'nockzi', lat:37.568808, lon:126.984831, alias:'nockzi_jongno', name:'녹지 종로', tag:'청계천 뷰', icon:'grill', kind:'양갈비·소고기', land:'종각', score:4.8, cnt:1926, price:'저녁 3~5만원', est:50000,
         quote:'청계천 뷰와 함께 즐기는 프리미엄 숙성 양갈비', desc:'청계천과 시티뷰를 보며 즐기는 양갈비·소고기 그릴링',
         menus:[['숙성 생갈비','37,000원'],['프렌치랙','36,000원'],['특제 양념구이','34,000원']],
         hours:'매일 16:00~22:00', station:'종각역·을지로입구역', tags:['최대 6명 예약','예약금 0원','콜키지 프리'],
         caution:'후보 중 가장 비싸요. 분위기를 제일 챙기고 싶을 때.'}
     ],
     r2: [
-      {id:'trois', alias:'troiswinebarshop', name:'트와 TROIS', tag:'추천', icon:'wine', kind:'와인·파스타', land:'을지로3가', score:4.8, cnt:242, price:'저녁 1~4만원', est:25000,
+      {id:'trois', lat:37.565387, lon:126.99107, alias:'troiswinebarshop', name:'트와 TROIS', tag:'추천', icon:'wine', kind:'와인·파스타', land:'을지로3가', score:4.8, cnt:242, price:'저녁 1~4만원', est:25000,
         quote:'낭만적인 분위기에서 즐기는 완벽한 마리아주', desc:'좋아하는 사람과 낭만 있는 곳에서 즐기는 페어링 와인바',
         menus:[['트와 부라타 라구 파스타','21,000원'],['포르치니 버섯 크림 파스타','20,000원'],['이태리 까르보나라','19,000원']],
         hours:'매일 18:00~02:00', station:'을지로3가역·충무로역', tags:['최대 12명 예약','예약금 0원','논알콜 음료'],
         caution:'23시 넘어 가면 전화하고 오라고 해요.'},
-      {id:'sogyumo', alias:'euljiro_sogyumo', name:'소규모와인bar', tag:'조명 맛집', icon:'wine', kind:'와인바', land:'을지로3가', score:4.8, cnt:177, price:'저녁 1~3만원', est:20000,
+      {id:'sogyumo', lat:37.56563, lon:126.992533, alias:'euljiro_sogyumo', name:'소규모와인bar', tag:'조명 맛집', icon:'wine', kind:'와인바', land:'을지로3가', score:4.8, cnt:177, price:'저녁 1~3만원', est:20000,
         quote:'프랑스 가정집을 닮은 아늑한 와인바', desc:'프랑스 가정집을 연상하는 소규모 와인바. 조명이 예뻐요.',
         menus:[], hours:'매일 18:00~24:00', station:'을지로3가역·을지로4가역', tags:['단체 예약','주차','콜키지'],
         caution:'연말이라 크리스마스 기간 예약 공지가 있어요. 미리 예약하는 게 좋아요.'},
-      {id:'jinndarle', alias:'jinndarle', name:'을지로진달래', tag:'별점 5.0', icon:'glass', kind:'와인바', land:'을지로3가', score:5.0, cnt:66, price:'저녁 1~2만원', est:15000,
+      {id:'jinndarle', lat:37.566116, lon:126.993697, alias:'jinndarle', name:'을지로진달래', tag:'별점 5.0', icon:'glass', kind:'와인바', land:'을지로3가', score:5.0, cnt:66, price:'저녁 1~2만원', est:15000,
         quote:'아지트 같은 와인바', desc:'골목 3층에 숨은 아지트 같은 와인바예요.',
         menus:[], hours:'화~목 18:30~23:30 · 일·월 휴무', station:'을지로3가역·을지로4가역', tags:['최대 6명 예약','대관'],
         caution:'목요일은 23:30에 닫아요.'},
-      {id:'wataru', alias:'wataru', name:'와타루', tag:'일본 감성', icon:'lantern', kind:'이자카야', land:'을지로3가', score:4.8, cnt:407, price:'저녁 2~4만원', est:25000,
+      {id:'wataru', lat:37.563273, lon:126.990567, alias:'wataru', name:'와타루', tag:'일본 감성', icon:'lantern', kind:'이자카야', land:'을지로3가', score:4.8, cnt:407, price:'저녁 2~4만원', est:25000,
         quote:'을지로에서 만나는 일본 현지 감성의 이자카야', desc:'일본 여행 같은 저녁을 선물하는 이자카야',
         menus:[], hours:'화~토 17:00~02:00 · 월요일 휴무', station:'을지로3가역·충무로역', tags:['최대 4명 예약','예약금 0원','케이크 반입'],
         caution:'이자카야라 생선 안주가 있을 수 있어요. 고기·튀김 위주로 시키면 돼요.'}
@@ -455,8 +458,8 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
         '<button type="button" class="sel" data-k="' + k + '" data-id="' + p.id + '" aria-pressed="' + on + '">' +
           '<span class="tile t-' + p.icon + '" aria-hidden="true">' + ICON[p.icon] + '</span>' +
           '<span class="nm"><b>' + p.name + (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') + '</b>' +
-            '<small class="rate"><span class="sc"><span class="star" aria-hidden="true">★</span> <b>' + p.score.toFixed(1) + '</b> (' + p.cnt.toLocaleString() + ')</span> · ' + p.kind + ' · ' + p.land + '</small>' +
-            '<small class="pr">' + p.price + '<span class="ok4">목 4명 가능</span></small></span>' +
+            '<small class="rate"><span class="sc"><span class="star" aria-hidden="true">★</span> <b>' + p.score.toFixed(1) + '</b> (' + p.cnt.toLocaleString() + ')</span> · ' + p.kind + '</small>' +
+            '<small class="pr">' + p.price + ' · ' + p.land + '<span class="ok4">목 4명</span></small></span>' +
           '<span class="ck"><svg width="22" height="22"><use href="#ck"/></svg></span>' +
         '</button>' +
         '<button type="button" class="info" data-k="' + k + '" data-id="' + p.id + '">자세히</button>' +
@@ -522,7 +525,8 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
       '<div class="info-list"><div><span>영업</span><b>' + p.hours + '</b></div><div><span>역</span><b>' + p.station + '</b></div></div>' +
       '<div class="chips">' + p.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
       '<div class="pm"><b>참고</b><span>' + p.caution + '</span></div>' +
-      '<a class="ct-link" href="' + CT + p.alias + '" target="_blank" rel="noopener">캐치테이블에서 보기·예약 ›</a>' +
+      '<div class="links"><a class="ct-link" href="' + CT + p.alias + '" target="_blank" rel="noopener">캐치테이블 예약 ›</a>' +
+      '<a class="ct-link map" href="https://map.naver.com/p/search/' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">지도 보기 ›</a></div>' +
       '<button class="pill block" type="button" id="sheet-pick" data-k="' + k + '" data-id="' + id + '">' + (on ? '이미 골랐어요' : '여기로 고르기') + '</button>' +
       '<button class="pill block light" type="button" id="sheet-close">닫기</button>');
   }
@@ -552,12 +556,21 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
     Object.keys(st.todo).forEach(function(id){ var el = $(id); if (el) el.setAttribute('aria-pressed', String(!!st.todo[id])); });
   }
 
+  function walkMin(a, b){
+    var R = 6371000, toR = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * toR, dLon = (b.lon - a.lon) * toR;
+    var h = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(a.lat*toR)*Math.cos(b.lat*toR)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    var m = 2 * R * Math.asin(Math.sqrt(h)) * 1.3; // 골목길 감안
+    return Math.max(1, Math.round(m / 75));
+  }
   function renderDone(){
     var a = find('r1', st.r1), b = find('r2', st.r2);
     $('done-budget').textContent = '약 ' + man(a.est + b.est);
-    $('done-list').innerHTML = [['1차 19:00', a], ['2차 21:00', b]].map(function(x){
+    var walk = walkMin(a, b);
+    $('done-list').innerHTML = [['1차 19:00', a], ['2차 21:00', b]].map(function(x, i){
       return '<div class="pickcard"><span class="tx"><small>' + x[0] + '</small><b>' + x[1].name + '</b><small>★ ' + x[1].score.toFixed(1) + ' · ' + x[1].kind + ' · ' + x[1].price + '</small></span>' +
-        '<span class="end" style="font-weight:800">약 ' + man(x[1].est) + '</span></div>';
+        '<span class="end" style="font-weight:800">약 ' + man(x[1].est) + '</span></div>' +
+        (i === 0 ? '<div class="walk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 11l3-3 3 2 3 1M12 15l-2-4"/></svg>걸어서 약 ' + walk + '분</div>' : '');
     }).join('');
     $('send').textContent = st.name ? st.name + ' 이름으로 투표 보내기' : '투표 보내기';
   }
