@@ -1,0 +1,7 @@
+name = "euljiro-vote"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "VOTES"
+id = "d2cb10bcc9ff4336a332b55758d03035"

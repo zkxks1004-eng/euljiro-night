@@ -3,371 +3,626 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#f2f4f7">
 <title>목요일 을지로 한잔</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 레이아웃: 격자 종이 바탕 위 휴대폰 폭 앱. 위 상태줄 → 화면 4개(홈·1차·2차·정리) → 아래 탭바 */
+/* 밝은 화면 고정. 연한 회색 바탕 + 하늘색 격자 카드 + 진한 둥근 버튼 + 회색 선택지·체크 + 아래 시트 */
 :root{
-  --desk:#eef2f7; --grid:#dfe6ef; --app:#f6f8fb; --card:#ffffff; --ink:#26292f; --sub:#6b7280; --line:#e4e8ee;
-  --sky:#8cc4ff; --sky-deep:#2f7fe0; --sky-soft:#e3f0ff; --btn:#2b2e34; --btn-ink:#ffffff; --warn:#c2410c;
-  --font:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light only;
+  --bg:#f2f4f7; --card:#ffffff; --ink:#23262d; --sub:#8b919c; --sub2:#5f6570; --line:#e7eaef;
+  --sky:#9ccbff; --sky2:#d6e9ff; --sky3:#eaf4ff; --skyText:#2b6fd6;
+  --btn:#292c33; --opt:#f1f3f6; --opt-on:#e3e6eb; --off:#c9ced6;
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --desk:#11151c; --grid:#1b222d; --app:#161b23; --card:#1f2630; --ink:#eef1f6; --sub:#a3abb8; --line:#2c3440;
-  --sky:#7fb8ff; --sky-deep:#9cc9ff; --sky-soft:#1f3350; --btn:#e9edf3; --btn-ink:#161b23; --warn:#fb923c; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --desk:#11151c; --grid:#1b222d; --app:#161b23; --card:#1f2630; --ink:#eef1f6; --sub:#a3abb8; --line:#2c3440;
-  --sky:#7fb8ff; --sky-deep:#9cc9ff; --sky-soft:#1f3350; --btn:#e9edf3; --btn-ink:#161b23; --warn:#fb923c; color-scheme:dark}
-
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background-color:var(--desk);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;
-  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
-button{font:inherit;color:inherit}
-a{color:var(--sky-deep);font-weight:700;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;letter-spacing:-0.01em}
+button{font:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer}
+input{font:inherit}
+a{color:var(--skyText);font-weight:700;text-decoration:none}
+:focus-visible{outline:3px solid var(--skyText);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
 
-.stage{min-height:100%;display:flex;justify-content:center;align-items:flex-start;gap:56px;padding:32px 16px}
-.intro{max-width:320px;padding-top:56px;display:none}
-.intro .eyebrow{font-weight:700;color:var(--sub)}
-.intro h1{font-size:64px;font-weight:900;line-height:1.05;margin:8px 0 16px;letter-spacing:-0.02em}
-.intro p{color:var(--sub);margin:0}
-@media (min-width:900px){.intro{display:block}}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(20px,env(safe-area-inset-left,0px))}
+.screen{flex:1;display:flex;flex-direction:column;gap:18px}
 
-.phone{width:100%;max-width:420px;background:var(--app);border-radius:36px;border:10px solid var(--btn);overflow:hidden;
-  display:flex;flex-direction:column;min-height:min(860px,calc(100vh - 64px));box-shadow:0 18px 40px rgba(30,40,60,.14)}
-@media (max-width:520px){
-  .stage{padding:0}
-  .phone{border:none;border-radius:0;max-width:none;min-height:100vh;box-shadow:none}
-}
-.status{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 6px;font-size:13px;font-weight:800}
-.status .chip{background:var(--sky-soft);color:var(--sky-deep);border-radius:999px;padding:2px 10px;font-size:12px}
-.screen{flex:1;padding:8px 20px 24px;display:flex;flex-direction:column;gap:16px;overflow:auto}
-.screen[hidden]{display:none!important}
-h2{font-size:24px;font-weight:900;line-height:1.3;margin:0;text-wrap:balance;letter-spacing:-0.01em}
-h3{margin:0;font-size:17px;font-weight:800}
-p{margin:0}
-.muted{color:var(--sub);font-size:14px}
+/* 상단 줄 */
+.top{display:flex;align-items:center;justify-content:space-between;height:44px}
+.streak{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px}
+.streak .chev{color:var(--off);font-weight:700}
+.iconbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:12px}
+.bell{position:relative}
+.bell::after{content:"";position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--skyText)}
 
-/* 홈 */
-.hero{border-radius:24px;padding:20px;background-color:var(--sky-soft);position:relative;overflow:hidden;
-  background-image:linear-gradient(rgba(47,127,224,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(47,127,224,.10) 1px,transparent 1px);background-size:22px 22px}
-.hero .label{font-size:13px;font-weight:700;color:var(--sky-deep)}
-.hero h2{margin-top:4px}
-.route{display:flex;align-items:center;gap:10px;margin:14px 0 16px;flex-wrap:wrap}
-.route .stop{background:var(--card);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;min-width:0}
-.route .stop small{font-size:11px;font-weight:700;color:var(--sub)}
-.route .stop b{font-size:16px;font-weight:900}
-.route .arrow{font-weight:900;color:var(--sky-deep)}
-.glass{position:absolute;right:14px;top:14px;width:64px;height:64px}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:800;padding:12px 20px;cursor:pointer}
-.pill.block{width:100%;padding:15px}
-.pill[disabled]{opacity:.35;cursor:not-allowed}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fact{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.fact small{font-size:12px;color:var(--sub);font-weight:600}
-.fact b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
-.say{display:flex;gap:10px;align-items:flex-start}
-.say .face{flex:none;width:36px;height:36px;border-radius:50%;background:var(--btn);display:grid;place-items:center}
-.say .bubble{background:var(--card);border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;min-width:0}
-.say .who{font-size:12px;font-weight:800;color:var(--sub);margin-bottom:2px}
-.box{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.todo{display:flex;align-items:center;gap:12px;border:none;background:none;padding:6px 0;text-align:left;cursor:pointer;width:100%}
-.todo .tick{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
-.todo[aria-pressed="true"] .tick{background:var(--sky-deep);border-color:var(--sky-deep)}
-.todo[aria-pressed="true"] .tick svg{opacity:1}
-.todo .tick svg{opacity:0}
-.todo[aria-pressed="true"] span.t{text-decoration:line-through;color:var(--sub)}
-.excl{font-size:13px;color:var(--sub)}
+/* 홈 히어로 */
+.hero{position:relative;border-radius:28px;padding:24px 22px 22px;min-height:206px;overflow:hidden;background-color:var(--sky2);
+  background-image:linear-gradient(rgba(43,111,214,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(43,111,214,.09) 1px,transparent 1px);background-size:20px 20px}
+.hero h1{margin:0;font-size:25px;font-weight:800;line-height:1.3;position:relative;z-index:1}
+.hero .meta{margin:6px 0 0;color:var(--sub2);font-size:14px;font-weight:600;position:relative;z-index:1}
+.hero .mascot{position:absolute;right:-6px;bottom:-12px;width:150px;height:170px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:var(--btn);color:#fff;font-weight:700;font-size:16px;padding:13px 22px}
+.hero .pill{margin-top:28px;position:relative;z-index:1}
+.pill.block{width:100%;padding:17px}
+.pill[disabled]{background:var(--off);cursor:not-allowed}
+.pill.light{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* 목록 카드 */
+.list{display:flex;flex-direction:column;gap:10px}
+.rowcard{background:var(--card);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;width:100%}
+.rowcard .ic{flex:none;width:36px;height:36px;border-radius:12px;background:var(--sky3);display:grid;place-items:center}
+.rowcard .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.rowcard .tx b{font-size:16px;font-weight:700}
+.rowcard .tx small{font-size:13px;color:var(--sub)}
+.rowcard .end{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.rowcard .chev{color:var(--off)}
+
+/* 한마디 */
+.say-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--sub2)}
+.say-h svg{width:28px;height:28px}
+.bubble{background:var(--card);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.bubble b{font-size:15px;font-weight:700}
+.bubble small{font-size:13px;color:var(--sub)}
+
+/* 할 일 */
+.todo{display:flex;align-items:center;gap:12px;padding:10px 0;width:100%;text-align:left;font-size:15px;font-weight:600}
+.todo .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--opt);display:grid;place-items:center}
+.todo .tick svg{stroke:var(--off)}
+.todo[aria-pressed="true"] .tick{background:var(--skyText)}
+.todo[aria-pressed="true"] .tick svg{stroke:#fff}
+.todo[aria-pressed="true"] .t{color:var(--sub);text-decoration:line-through}
+.box{background:var(--card);border-radius:20px;padding:10px 18px}
+.small{font-size:13px;color:var(--sub)}
 
 /* 고르기 */
-.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.progress i{display:block;height:100%;background:var(--sky-deep);border-radius:99px}
-.step{font-size:13px;font-weight:700;color:var(--sub)}
+.back{width:40px;height:40px;display:grid;place-items:center;margin-left:-8px}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sky);border-radius:99px;transition:width .35s ease}
+.qlabel{font-size:13px;color:var(--sub);font-weight:600;margin:6px 0 0}
+.q{margin:2px 0 6px;font-size:22px;font-weight:800;line-height:1.35}
 .opts{display:flex;flex-direction:column;gap:10px}
-.opt{background:var(--card);border-radius:18px;border:2px solid transparent;overflow:hidden}
-.opt.on{border-color:var(--ink)}
-.opt-head{display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;padding:14px 16px;text-align:left;cursor:pointer}
-.opt-head .nm{flex:1;min-width:0;display:flex;flex-direction:column}
-.opt-head .nm b{font-size:17px;font-weight:900}
-.opt-head .nm small{font-size:13px;color:var(--sub);font-weight:600}
-.tag{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--sky-soft);color:var(--sky-deep);white-space:nowrap}
-.check{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
-.opt.on .check{background:var(--ink);border-color:var(--ink)}
-.opt.on .check svg{stroke:var(--app)}
-.check svg{stroke:var(--line)}
-.opt-body{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
-.opt-body[hidden]{display:none}
+.opt{display:flex;align-items:center;gap:6px;background:var(--opt);border-radius:16px;padding:4px 6px 4px 4px}
+.opt.on{background:var(--opt-on)}
+.opt .sel{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px;text-align:left;border-radius:12px}
+.opt .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.opt .nm b{font-size:16px;font-weight:700}
+.opt .nm small{font-size:12.5px;color:var(--sub)}
+.opt .ck{flex:none;width:24px;height:24px;display:grid;place-items:center}
+.opt .ck svg{stroke:var(--off)}
+.opt.on .ck svg{stroke:var(--ink)}
+.tile{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+.tile svg{width:30px;height:30px}
+.tile.big{width:60px;height:60px;border-radius:18px}
+.t-meat{background:#f2a3b4}.t-grill{background:#f0956b}.t-wine{background:#8f6fb8}.t-glass{background:#7aa7e8}.t-lantern{background:#3b3f4a}
+.opt .nm .rate{color:var(--sub2)}
+.opt .nm .rate .sc{white-space:nowrap}
+.opt .nm .rate b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.star{color:#f5b301}
+.opt .nm .pr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink);font-weight:600}
+.ok4{font-size:11px;font-weight:700;color:var(--skyText);border:1.2px solid var(--sky);border-radius:6px;padding:0 5px}
+.sh-top{display:flex;align-items:center;gap:14px}
+.sh-top .sub{margin-top:2px!important}
+.quote{font-size:15px;font-weight:700;background:var(--sky3);border-radius:14px;padding:12px 14px}
+.menu{background:var(--opt);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.menu .mh{font-size:12.5px;font-weight:700;color:var(--sub)}
+.mrow{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.mrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.info-list{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.info-list div{display:flex;gap:12px}
+.info-list span{flex:none;width:30px;color:var(--sub);font-weight:600}
+.info-list b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;font-weight:600;border:1.2px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--sub2)}
+.ct-link{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--sky3)}
+.opt .info{flex:none;font-size:12.5px;font-weight:700;color:var(--sub2);background:var(--card);border-radius:999px;padding:6px 10px}
+.opt .tag{white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:var(--skyText);background:var(--sky3);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.bottom{margin-top:auto;padding-top:12px}
+
+/* 결과 */
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:6px}
+.center .mascot{width:150px;height:160px}
+.center h2{margin:0;font-size:22px;font-weight:800}
+.pickcard{background:var(--card);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.pickcard .tx{flex:1;min-width:0}
+.pickcard .tx b{display:block;font-size:16px;font-weight:700}
+.pickcard .tx small{font-size:13px;color:var(--sub)}
+.ring{flex:none;width:52px;height:52px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring span{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.ring span small{font-size:11px;color:var(--sub);font-weight:600}
+
+/* 모두의 선택 */
+.bignum{font-size:64px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.people{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}
+.person{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--sub);font-weight:600;max-width:64px}
+.person .dot{width:34px;height:34px;border-radius:50%;background:var(--line);display:grid;place-items:center}
+.person.done .dot{background:var(--skyText)}
+.person .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:64px}
+.sec{font-size:15px;font-weight:800;margin:8px 0 0}
+.who{font-size:12.5px;color:var(--sub);margin-top:2px}
+.lead{font-size:11px;font-weight:800;color:#fff;background:var(--btn);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+
+/* 아래 시트 */
+.dim{position:fixed;inset:0;background:rgba(20,24,32,.42);z-index:20;opacity:0;transition:opacity .2s}
+.dim.show{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--card);border-radius:26px 26px 0 0;
+  padding:22px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(20px,env(safe-area-inset-left,0px));
+  transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:12px;max-height:86vh;overflow:auto}
+.sheet.show{transform:none}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:-8px auto 4px}
+.sheet h3{margin:0;font-size:20px;font-weight:800}
+.sheet .sub{color:var(--sub);font-size:13px;margin-top:-6px}
 .prices{display:flex;flex-wrap:wrap;gap:6px}
-.prices span{background:var(--app);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.row{display:flex;gap:8px}
-.row b{flex:none;width:18px;text-align:center;font-weight:900}
-.row.plus b{color:var(--sky-deep)}
-.row.minus b{color:var(--warn)}
-.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
-.foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.prices span{background:var(--sky3);color:var(--skyText);border-radius:8px;padding:4px 9px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pm{display:flex;gap:10px;font-size:14px;background:var(--opt);border-radius:14px;padding:12px 14px}
+.pm b{flex:none;font-weight:800}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{border:none;background:var(--opt);border-radius:14px;padding:15px 16px;font-size:16px;color:var(--ink)}
+.field input::placeholder{color:var(--off)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);background:var(--btn);color:#fff;font-size:14px;font-weight:600;border-radius:999px;padding:10px 18px;z-index:30;white-space:nowrap}
 
-/* 정리 */
-.big{text-align:center;padding:8px 0 4px}
-.big .num{font-size:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.big .unit{font-size:15px;font-weight:700;color:var(--sub)}
-.sum{display:flex;flex-direction:column;gap:8px}
-.sum-row{background:var(--card);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.sum-row .k{font-size:12px;font-weight:800;color:var(--sky-deep);width:34px;flex:none}
-.sum-row .v{flex:1;min-width:0}
-.sum-row .v b{display:block;font-size:16px;font-weight:900}
-.sum-row .v small{font-size:13px;color:var(--sub)}
-.sum-row .w{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.copybox{background:var(--card);border-radius:16px;padding:14px;font-size:14px;white-space:pre-wrap;user-select:all}
-.toast{font-size:13px;font-weight:700;color:var(--sky-deep);text-align:center;min-height:1.2em}
-
-/* 탭바 */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-.tabs button{border:none;background:none;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--sub);cursor:pointer;border-radius:12px}
-.tabs button[aria-current="page"]{color:var(--ink)}
-.tabs button[aria-current="page"] .dot{background:var(--ink)}
-.tabs .dot{width:6px;height:6px;border-radius:50%;background:transparent}
-.tabs svg{width:22px;height:22px}
-@media (prefers-reduced-motion:no-preference){.progress i{transition:width .3s ease}.opt{transition:border-color .15s}}
+/* PC 막기 */
+.gate{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:40px 20px;
+  background-image:linear-gradient(#e6eaf0 1px,transparent 1px),linear-gradient(90deg,#e6eaf0 1px,transparent 1px);background-size:32px 32px}
+.gate h1{margin:0;font-size:34px;font-weight:900}
+.gate p{margin:0;color:var(--sub2)}
+.qr{background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 30px rgba(40,60,90,.08)}
+.qr img,.qr canvas{display:block;width:180px;height:180px}
+/* 상호작용 */
+.pill,.rowcard,.opt .sel,.opt .info,.todo,.back,.iconbtn,.streak{transition:transform .14s cubic-bezier(.3,.7,.4,1),background-color .2s,opacity .2s}
+.pill:active:not([disabled]),.rowcard:active,.streak:active{transform:scale(.96)}
+.opt .sel:active,.opt .info:active,.todo:active,.back:active,.iconbtn:active{transform:scale(.93)}
+.pill:not([disabled]):active{background-color:#000}
+.pill.light:active{background-color:var(--opt)}
+.opt{transition:background-color .2s}
+.opt.pop{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+.opt .ck svg,.todo .tick svg{stroke-dasharray:24;stroke-dashoffset:0}
+.opt.on .ck svg,.todo[aria-pressed="true"] .tick svg{animation:draw .3s ease-out}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.todo .tick{transition:background-color .2s,transform .2s}
+.todo[aria-pressed="true"] .tick{transform:scale(1.08)}
+.screen.in-fwd{animation:inF .32s cubic-bezier(.2,.8,.2,1)}
+.screen.in-back{animation:inB .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes inF{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.hero .mascot,.center .mascot{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
+.mascot.wave{animation:wave .7s ease-in-out}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
+.ring .arc{transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1)}
+.toast{transition:opacity .2s,transform .25s;}
+.toast.show{animation:toastIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.bignum.count{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.confetti{position:fixed;width:9px;height:9px;border-radius:3px;z-index:40;pointer-events:none;animation:fly 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+.pill.ready{animation:ready .4s ease-out}
+@keyframes ready{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .sheet,.dim,.bar i,.ring .arc{transition:none}
+  .screen.in-fwd,.screen.in-back,.hero .mascot,.center .mascot,.mascot.wave,.opt.pop,.bignum.count,.pill.ready,.toast.show,.opt.on .ck svg,.todo[aria-pressed="true"] .tick svg{animation:none}
+  .confetti{display:none}
+}
 </style>
 </head>
 <body>
 
-<div class="stage">
-  <aside class="intro">
-    <p class="eyebrow">12월 17일 목요일 저녁 모임</p>
-    <h1>목요일<br>을지로</h1>
-    <p>1차와 2차를 하나씩 골라 보세요. 고른 곳의 1인 어림 예산과 단톡에 보낼 문구까지 정리돼요.</p>
-  </aside>
+<!-- 연탄이 캐릭터 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="yeontan" viewBox="0 0 150 170">
+      <ellipse cx="75" cy="162" rx="46" ry="6" fill="rgba(30,40,60,.10)"/>
+      <path d="M112 70 L136 28" stroke="#8ec2ff" stroke-width="9" stroke-linecap="round"/>
+      <path d="M120 74 L144 36" stroke="#8ec2ff" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="140" cy="31" r="5" fill="#5fa4f5"/>
+      <rect x="22" y="44" width="106" height="112" rx="30" fill="#25282f"/>
+      <ellipse cx="75" cy="48" rx="53" ry="18" fill="#3a3e47"/>
+      <g fill="#25282f"><circle cx="58" cy="45" r="4"/><circle cx="75" cy="42" r="4"/><circle cx="92" cy="45" r="4"/><circle cx="66" cy="53" r="4"/><circle cx="84" cy="53" r="4"/></g>
+      <circle cx="56" cy="98" r="15" fill="#fff"/><circle cx="94" cy="98" r="15" fill="#fff"/>
+      <circle cx="58" cy="100" r="7" fill="#25282f"/><circle cx="92" cy="100" r="7" fill="#25282f"/>
+      <circle cx="61" cy="97" r="2.4" fill="#fff"/><circle cx="95" cy="97" r="2.4" fill="#fff"/>
+      <path d="M66 124 q9 8 18 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M118 96 q14 -6 8 -24" stroke="#25282f" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="yeontan-s" viewBox="0 0 28 28">
+      <rect x="3" y="6" width="22" height="20" rx="7" fill="#25282f"/>
+      <ellipse cx="14" cy="7" rx="11" ry="4" fill="#3a3e47"/>
+      <circle cx="10" cy="15" r="3.2" fill="#fff"/><circle cx="18" cy="15" r="3.2" fill="#fff"/>
+      <circle cx="10.4" cy="15.4" r="1.5" fill="#25282f"/><circle cx="17.6" cy="15.4" r="1.5" fill="#25282f"/>
+    </symbol>
+    <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
 
-  <main class="phone" aria-label="을지로 코스 고르기">
-    <div class="status"><span>을지로 한잔</span><span class="chip">D-1 · 4명</span></div>
-
-    <!-- 홈 -->
-    <section class="screen" id="s-home" aria-labelledby="h-home">
-      <div class="hero">
-        <svg class="glass" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" fill="var(--card)"/>
-          <path d="M22 18h20l-3 28a4 4 0 0 1-4 3h-6a4 4 0 0 1-4-3z" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M23.5 30h17l-1.6 15a3 3 0 0 1-3 2.6h-7.8a3 3 0 0 1-3-2.6z" fill="var(--sky)"/>
-          <circle cx="29" cy="38" r="1.6" fill="var(--card)"/><circle cx="34" cy="35" r="1.2" fill="var(--card)"/>
-        </svg>
-        <p class="label">추천 코스</p>
-        <h2 id="h-home">을지로3가에서<br>걸어서 두 군데</h2>
-        <div class="route">
-          <div class="stop"><small>1차 19:00</small><b id="home-r1">을지육점</b></div>
-          <span class="arrow" aria-hidden="true">→</span>
-          <div class="stop"><small>2차 21:00</small><b id="home-r2">취향로3가</b></div>
-        </div>
-        <button class="pill" type="button" id="go-pick">코스 고르기
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l8 5-8 5z" fill="currentColor"/></svg>
-        </button>
-      </div>
-
-      <div class="facts">
-        <div class="fact"><small>언제</small><b>목 19시</b></div>
-        <div class="fact"><small>어디</small><b>을지로3가</b></div>
-        <div class="fact"><small>1인</small><b id="home-budget">약 5만</b></div>
-      </div>
-
-      <div class="say">
-        <div class="face" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="7" cy="9" r="1.8" fill="var(--btn-ink)"/><circle cx="13" cy="9" r="1.8" fill="var(--btn-ink)"/><path d="M6.5 13q3.5 3 7 0" stroke="var(--btn-ink)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
-        <div class="bubble"><p class="who">막내의 한마디</p><p>1차는 줄이 생기는 곳이라 미리 웨이팅을 걸어 둘게요. 생선이랑 곱창 없는 곳만 골랐어요.</p></div>
-      </div>
-
-      <div class="box">
-        <h3>가기 전에 할 일</h3>
-        <button class="todo" type="button" id="todo-1" aria-pressed="false"><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="t">1차 웨이팅 걸기(4명 다 와야 입장)</span></button>
-        <button class="todo" type="button" id="todo-2" aria-pressed="false"><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="t">2차에 21시 4명 자리 전화로 확인</span></button>
-        <button class="todo" type="button" id="todo-3" aria-pressed="false"><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="t">줄이 길면 대안(뼈탄집) 바로 옮기기</span></button>
-        <p class="excl">후보에서 뺀 곳: 을지골뱅이(해산물), 노가리 골목(노가리가 생선), 로바다카미(생선 메뉴 많음)</p>
-      </div>
-    </section>
-
-    <!-- 1차 -->
-    <section class="screen" id="s-r1" aria-labelledby="h-r1" hidden>
-      <div class="progress" aria-hidden="true"><i style="width:50%"></i></div>
-      <p class="step">1 / 2 · 저녁</p>
-      <h2 id="h-r1">1차는 어디로 갈까요?</h2>
-      <p class="muted">눌러서 자세히 보고, 하나를 골라 주세요.</p>
-      <div class="opts" id="opts-r1"></div>
-      <div class="foot"><button class="pill block" type="button" id="next-r1" disabled>2차 고르러 가기</button></div>
-    </section>
-
-    <!-- 2차 -->
-    <section class="screen" id="s-r2" aria-labelledby="h-r2" hidden>
-      <div class="progress" aria-hidden="true"><i style="width:100%"></i></div>
-      <p class="step">2 / 2 · 한잔 더</p>
-      <h2 id="h-r2">2차는 어디서 마실까요?</h2>
-      <p class="muted">1차에서 걸어갈 수 있는 곳들이에요.</p>
-      <div class="opts" id="opts-r2"></div>
-      <div class="foot"><button class="pill block" type="button" id="next-r2" disabled>코스 정리 보기</button></div>
-    </section>
-
-    <!-- 정리 -->
-    <section class="screen" id="s-sum" aria-labelledby="h-sum" hidden>
-      <h2 id="h-sum">이렇게 가면 돼요</h2>
-      <div class="big"><p class="unit">1인 어림 예산</p><p class="num" id="sum-total">5만</p><p class="unit">원 안팎</p></div>
-      <div class="sum" id="sum-list"></div>
-      <p class="muted">후기에 나온 1인분·한 잔 가격으로 어림잡은 값이에요. 술을 얼마나 마시느냐에 따라 달라져요.</p>
-      <div class="box">
-        <h3>단톡에 보낼 문구</h3>
-        <div class="copybox" id="copy-text"></div>
-        <button class="pill block" type="button" id="copy-btn">문구 복사하기</button>
-        <p class="toast" id="toast" role="status"></p>
-      </div>
-      <button class="pill block" type="button" id="restart" style="background:var(--card);color:var(--ink)">다시 고르기</button>
-    </section>
-
-    <nav class="tabs" aria-label="화면">
-      <button type="button" id="t-home" data-s="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈<span class="dot"></span></button>
-      <button type="button" id="t-r1" data-s="r1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h16M6 14l1 6h10l1-6M9 10c0-2 1-2 1-4M13 10c0-2 1-2 1-4"/></svg>1차<span class="dot"></span></button>
-      <button type="button" id="t-r2" data-s="r2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0zM12 16v5M8 21h8"/></svg>2차<span class="dot"></span></button>
-      <button type="button" id="t-sum" data-s="sum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>정리<span class="dot"></span></button>
-    </nav>
-  </main>
+<div class="gate" id="gate" hidden>
+  <svg width="120" height="136"><use href="#yeontan"/></svg>
+  <h1>휴대폰으로 열어 주세요</h1>
+  <p>이 코스 고르기는 휴대폰 화면에 맞춰 만들었어요.<br>카메라로 아래 코드를 찍으면 바로 열려요.</p>
+  <div class="qr" id="qr"></div>
+  <p class="small">zkxks1004-eng.github.io/euljiro-night</p>
 </div>
 
+<div class="app" id="app" hidden>
+
+  <!-- 홈 -->
+  <section class="screen" id="s-home">
+    <div class="top">
+      <button class="streak" type="button" id="go-all">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#8ec2ff"/></svg>
+        <span id="home-count">0/4명 골랐어요</span><span class="chev" aria-hidden="true">›</span>
+      </button>
+      <span class="iconbtn bell" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#c3c9d2"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 16a2 2 0 0 0 4 0z"/></svg></span>
+    </div>
+
+    <div class="hero">
+      <h1>목요일 을지로 코스</h1>
+      <p class="meta">12월 17일 목 · 19시 · 4명</p>
+      <button class="pill" type="button" id="start">코스 고르기
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="#fff"/></svg>
+      </button>
+      <svg class="mascot" aria-hidden="true"><use href="#yeontan"/></svg>
+    </div>
+
+    <div class="list">
+      <button class="rowcard" type="button" id="row-mine">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b6fd6" stroke-width="2.2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span class="tx"><b id="mine-t">아직 안 골랐어요</b><small id="mine-s">1차와 2차를 하나씩 골라 주세요</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+      <button class="rowcard" type="button" id="row-all">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b6fd6" stroke-width="2.2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-4 4-4s3 1 3 3"/></svg></span>
+        <span class="tx"><b>모두의 선택</b><small id="all-s">누가 어디를 골랐는지 볼 수 있어요</small></span>
+        <span class="end" id="all-n">0/4</span>
+      </button>
+    </div>
+
+    <div>
+      <p class="say-h"><svg aria-hidden="true"><use href="#yeontan-s"/></svg>연탄이의 한마디</p>
+      <div class="bubble"><b>캐치테이블에서 목요일 4명 예약되는 곳만 골랐어요!</b><small>별점·저녁 가격대는 12/16 캐치테이블 기준이에요.</small></div>
+    </div>
+
+    <div class="box">
+      <button class="todo" type="button" id="todo-1" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">1차 캐치테이블로 19시 4명 예약하기</span></button>
+      <button class="todo" type="button" id="todo-2" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">2차 21시 4명 예약하기</span></button>
+      <button class="todo" type="button" id="todo-3" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">생선 안 나오는 메뉴로 시키기</span></button>
+    </div>
+    <p class="small">후보에서 뺀 곳: 마호·코요(사시미가 주메뉴), 산청숯불가든(목요일 예약 마감), 드므(목요일 4명 자리 없음)</p>
+  </section>
+
+  <!-- 1차 -->
+  <section class="screen" id="s-r1" hidden>
+    <div class="top"><button class="back" type="button" data-go="home" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#23262d" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+    <div class="bar" aria-hidden="true"><i style="width:50%"></i></div>
+    <p class="qlabel">1차 · 저녁 19:00</p>
+    <h2 class="q">1차는 어디서<br>고기 구울까요?</h2>
+    <div class="opts" id="opts-r1"></div>
+    <div class="bottom"><button class="pill block" type="button" id="ok-r1" disabled>확인</button></div>
+  </section>
+
+  <!-- 2차 -->
+  <section class="screen" id="s-r2" hidden>
+    <div class="top"><button class="back" type="button" data-go="r1" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#23262d" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+    <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+    <p class="qlabel">2차 · 한잔 더 21:00</p>
+    <h2 class="q">2차는 어디서<br>한잔할까요?</h2>
+    <div class="opts" id="opts-r2"></div>
+    <div class="bottom"><button class="pill block" type="button" id="ok-r2" disabled>확인</button></div>
+  </section>
+
+  <!-- 골랐어요 -->
+  <section class="screen" id="s-done" hidden>
+    <div class="top"><button class="back" type="button" data-go="r2" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#23262d" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+    <div class="center">
+      <svg class="mascot" aria-hidden="true"><use href="#yeontan"/></svg>
+      <h2>코스를 골랐어요!</h2>
+      <p class="small">1인 어림 예산 <b id="done-budget" style="color:#23262d">약 5만 원</b></p>
+    </div>
+    <div class="list" id="done-list"></div>
+    <div>
+      <p class="say-h"><svg aria-hidden="true"><use href="#yeontan-s"/></svg>연탄이의 한마디</p>
+      <div class="bubble"><b>투표를 보내면 모두의 선택에 이름이 올라가요.</b><small>나중에 다시 골라서 보내도 내 표만 바뀌어요.</small></div>
+    </div>
+    <div class="bottom"><button class="pill block" type="button" id="send">투표 보내기</button></div>
+  </section>
+
+  <!-- 모두의 선택 -->
+  <section class="screen" id="s-all" hidden>
+    <div class="top"><button class="back" type="button" data-go="home" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#23262d" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="iconbtn" type="button" id="refresh" aria-label="새로고침"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b919c" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button></div>
+    <div class="center">
+      <p class="bignum" id="all-big">0</p>
+      <p class="small">4명 중 골라서 보낸 사람</p>
+      <div class="people" id="people"></div>
+    </div>
+    <p class="sec">1차</p>
+    <div class="list" id="tally-r1"></div>
+    <p class="sec">2차</p>
+    <div class="list" id="tally-r2"></div>
+    <p class="small" id="all-note">불러오는 중이에요</p>
+    <div class="bottom"><button class="pill block" type="button" data-go="home">돌아가기</button></div>
+  </section>
+</div>
+
+<div class="dim" id="dim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
-  var PLACES = {
+  var API = 'https://euljiro-vote.zkxks1004.workers.dev';
+  var SITE = 'https://zkxks1004-eng.github.io/euljiro-night/';
+  var TOTAL = 4;
+
+  var ua = navigator.userAgent || '';
+  var mobile = /Android|iPhone|iPod|iPad|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  if (!mobile) {
+    document.getElementById('gate').hidden = false;
+    try { new QRCode(document.getElementById('qr'), { text: SITE, width: 180, height: 180, colorDark: '#23262d', colorLight: '#ffffff' }); } catch(e) {}
+    return;
+  }
+  document.getElementById('app').hidden = false;
+
+  var CT = 'https://app.catchtable.co.kr/ct/shop/';
+  var ICON = {
+    meat:'<svg viewBox="0 0 32 32"><path d="M6 20c0-7 6-12 13-12 5 0 8 3 8 7 0 6-7 10-14 10-4 0-7-2-7-5z" fill="#fff"/><path d="M11 18c2-3 6-5 10-4" stroke="#e98aa0" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 22c3 0 7-1 10-3" stroke="#e98aa0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+    grill:'<svg viewBox="0 0 32 32"><rect x="5" y="13" width="22" height="4" rx="2" fill="#fff"/><path d="M8 20l-2 6M24 20l2 6M16 20v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M11 10c0-2 2-2 2-4M16 10c0-2 2-2 2-4M21 10c0-2 2-2 2-4" stroke="#ffd27a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+    wine:'<svg viewBox="0 0 32 32"><path d="M10 5h12l-1 8a5 5 0 0 1-10 0z" fill="#fff"/><path d="M11 10h10l-.5 3a4.5 4.5 0 0 1-9 0z" fill="#c76b8f"/><path d="M16 18v7M11 26h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    glass:'<svg viewBox="0 0 32 32"><path d="M9 6h14l-2 20a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z" fill="#fff"/><path d="M10.4 14h11.2l-1.3 12a1.5 1.5 0 0 1-1.5 1.3h-5.6a1.5 1.5 0 0 1-1.5-1.3z" fill="#f3c26b"/><circle cx="14" cy="20" r="1.2" fill="#fff"/><circle cx="17.5" cy="17" r="1" fill="#fff"/></svg>',
+    lantern:'<svg viewBox="0 0 32 32"><path d="M16 3v3M16 27v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="8" y="6" width="16" height="21" rx="8" fill="#fff"/><path d="M8.5 12h15M8.5 16.5h15M8.5 21h15" stroke="#e46a4f" stroke-width="1.6"/></svg>'
+  };
+  var P = {
     r1: [
-      {id:'yukjeom', name:'을지육점', tag:'추천', sub:'숙성 삼겹·특수부위 · 월~토 16~23시', est:30000,
-        prices:['숙성 특삼겹 15,000~18,000원'],
-        mood:'노출 덕트와 투박한 집기가 그대로인 힙지로 고깃집. 직원이 구워 줘서 대화에만 집중하면 돼요.',
-        plus:'고기 질과 서비스 평이 좋아요.', minus:'시끄럽고 테이블이 붙어 있어요. 50분 기다렸다는 후기도 있어요.',
-        wait:'웨이팅: 테이블링', url:'https://www.diningcode.com/profile.php?rid=NC5CPPzLf8bI'},
-      {id:'ppeotan', name:'뼈탄집 을지로점', tag:'대안', sub:'을지로3가역 11번 출구 앞 2층', est:30000,
-        prices:['숙성 삼겹 17,000원'],
-        mood:'역에서 바로 보이는 고깃집이라 1순위 줄이 길 때 옮기기 좋아요.',
-        plus:'뼈탄 삼겹살 평이 괜찮아요.', minus:'매운 직화 뼈구이는 별로였다는 후기가 있어요.',
-        wait:'웨이팅: 확인 필요', url:'https://www.siksinhot.com/P/1635706'},
-      {id:'dolpan', name:'을지로돌판집', tag:'메뉴 고민 없음', sub:'돌판 삼겹살 · 모듬', est:30000,
-        prices:['모듬A 49,000원(삼겹·목살·항정·오리)'],
-        mood:'돌판에 여러 부위를 한 번에 구워 먹는 집이에요.',
-        plus:'4명이면 모듬 두 판으로 깔끔하게 끝나요.', minus:'모듬 양은 직접 물어봐야 해요.',
-        wait:'웨이팅: 확인 필요', url:'https://kr.trip.com/moments/detail/seoul-234-137983344/'},
-      {id:'sukseong', name:'숙성도 을지로점', tag:'조금 비쌈', sub:'숙성 돼지고기로 유명', est:40000,
-        prices:['삼겹 180g 23,000원','뼈목살 38,000원'],
-        mood:'숙성 고기로 이름난 곳. 다른 후보보다 가격대가 높아요.',
-        plus:'저녁엔 캐치테이블로 줄을 걸 수 있어요.', minus:'1인 예산이 1만 원쯤 더 나와요.',
-        wait:'웨이팅: 캐치테이블', url:'https://polle.com/place/1CDeua/%EC%88%99%EC%84%B1%EB%8F%84'}
+      {id:'ilgwangsa', alias:'ilgwangsa_euljiro', name:'일광사', tag:'추천', icon:'meat', kind:'고기', land:'을지로4가', score:4.9, cnt:179, price:'저녁 1~2만원', est:30000,
+        quote:'육즙 가득한 목살과 감각적인 음악이 있는 고깃집', desc:'입에서 터지는 육즙 가득한 목살과 담백한 삼겹살',
+        menus:[['목살 180g','18,000원'],['일광사 하이볼','6,000원'],['한 판 720g','72,000원']],
+        hours:'월~토 17:00~22:30 · 라스트오더 21:30 · 일요일 휴무', station:'을지로4가역·을지로3가역', tags:['최대 4명 예약','예약금 0원','콜키지 5,000원'],
+        caution:'4명이 최대 예약 인원이라 딱 맞아요.'},
+      {id:'hoikwan', alias:'hoikwan_grillbar', name:'을지로회관', tag:'분위기', icon:'grill', kind:'소·양 그릴바', land:'을지로3가', score:4.7, cnt:507, price:'저녁 1~4만원', est:35000,
+        quote:'을지로에 숨겨진 분위기 좋은 프리미엄 그릴 바', desc:'음식과 술을 정성스럽게 준비한 프리미엄 그릴바',
+        menus:[], hours:'월~금 17:00~23:00 · 일요일 휴무', station:'을지로3가역·충무로역', tags:['최대 10명 예약','예약금 0원','노키즈존'],
+        caution:'양갈비 위주라 1인 예산이 조금 더 나올 수 있어요.'},
+      {id:'bluerooftown', alias:'bluerooftown5', name:'청기와타운 을지로점', tag:'힙한 갈비', icon:'meat', kind:'갈비', land:'을지로입구', score:4.7, cnt:636, price:'저녁 2~3만원', est:30000,
+        quote:'힙하고 캐주얼한 감성이 돋보이는 갈비 맛집', desc:'LA 한인타운 감성 인테리어의 갈비집',
+        menus:[], hours:'매일 11:30~22:00 · 라스트오더 21:15', station:'을지로입구역·종각역', tags:['단체 예약','콜키지 프리'],
+        caution:'을지로입구 쪽이라 2차까지 10분쯤 걸어요.'},
+      {id:'sooksungdo', alias:'sooksungdo', name:'숙성도 을지로점', tag:'유명', icon:'meat', kind:'돼지고기', land:'을지로3가', score:4.6, cnt:1599, price:'저녁 2~4만원', est:40000,
+        quote:'대한민국 돼지고기의 정점, 프리미엄 교차숙성 구이', desc:'교차숙성으로 유명한 돼지고기 맛집',
+        menus:[], hours:'매일 11:30~22:30 · 라스트오더 21:50', station:'을지로3가역·종로3가역', tags:['웨이팅','대기공간','주차'],
+        caution:'캐치테이블 웨이팅으로 운영해서 줄을 서야 할 수 있어요.'},
+      {id:'nockzi', alias:'nockzi_jongno', name:'녹지 종로', tag:'청계천 뷰', icon:'grill', kind:'양갈비·소고기', land:'종각', score:4.8, cnt:1926, price:'저녁 3~5만원', est:50000,
+        quote:'청계천 뷰와 함께 즐기는 프리미엄 숙성 양갈비', desc:'청계천과 시티뷰를 보며 즐기는 양갈비·소고기 그릴링',
+        menus:[['숙성 생갈비','37,000원'],['프렌치랙','36,000원'],['특제 양념구이','34,000원']],
+        hours:'매일 16:00~22:00', station:'종각역·을지로입구역', tags:['최대 6명 예약','예약금 0원','콜키지 프리'],
+        caution:'후보 중 가장 비싸요. 분위기를 제일 챙기고 싶을 때.'}
     ],
     r2: [
-      {id:'chwihyang', name:'취향로3가', tag:'추천', sub:'칵테일·와인 · 다락방 분위기', est:20000,
-        prices:['하이볼 9,500~14,000원','와인 37,000원~'],
-        mood:'은은한 조명에 한쪽 벽을 동화책이 채운 다락방 같은 바. 사진 찍기 좋아요.',
-        plus:'분위기로는 후보 중 가장 좋아요.', minus:'자리가 넉넉하지 않을 수 있어 미리 물어봐야 해요.',
-        wait:'예약: 확인 필요', url:'https://polle.com/place/3LiaHi/%EC%B7%A8%ED%96%A5%EB%A1%9C%203%EA%B0%80'},
-      {id:'ball', name:'볼', tag:'가장 저렴', sub:'작은 이자카야 · 하이볼', est:15000,
-        prices:['스카치 하이볼 7,000원','8,500원까지'],
-        mood:'하이볼 종류가 많은 작은 일본식 술집. 플레이리스트가 좋다는 후기가 있어요.',
-        plus:'2차 후보 중 가장 저렴해요.', minus:'가게가 작아서 자주 만석이에요.',
-        wait:'자리: 확인 필요', url:'https://www.diningcode.com/profile.php?rid=DhqblLCsFwSZ'},
-      {id:'sambal', name:'을지로삼발이', tag:'조용함', sub:'와인바 · 하이볼도 있음', est:20000,
-        prices:['하이볼 10,000원','와인 39,000원~'],
-        mood:'조용해서 이야기 나누기 좋은 와인바예요.',
-        plus:'와인 한 병을 넷이 나누면 부담이 적어요.', minus:'시끌벅적한 자리를 원하면 맞지 않아요.',
-        wait:'자리: 확인 필요', url:'https://www.diningcode.com/profile.php?rid=ow51LIqhqF2p'},
-      {id:'moss', name:'모스', tag:'전통주', sub:'초록 조명 · 퓨전 한식', est:25000,
-        prices:['가격 확인 필요'],
-        mood:'초록빛 조명 아래에서 전통주와 제철 요리를 맞춰 먹는 곳이에요.',
-        plus:'막걸리·전통주를 좋아하면 특별한 2차가 돼요.', minus:'제철회·세비체 같은 생선 메뉴가 있어 안주를 골라야 해요.',
-        wait:'자리: 확인 필요', url:'https://keyzard.cc/views/nb/NDQwMj5raG1vZWVtbWtraWxmbGpsaW4'},
-      {id:'sipbun', name:'십분의일', tag:'반전 분위기', sub:'와인·맥주·커피', est:15000,
-        prices:['와인 잔으로 주문 가능'],
-        mood:'입구는 허름한데 안은 아늑하다는 후기가 많아요.',
-        plus:'마시는 만큼만 시키기 좋아요.', minus:'소주는 없어요.',
-        wait:'자리: 확인 필요', url:'https://www.siksinhot.com/toplists/best/051426_alcohol'}
+      {id:'trois', alias:'troiswinebarshop', name:'트와 TROIS', tag:'추천', icon:'wine', kind:'와인·파스타', land:'을지로3가', score:4.8, cnt:242, price:'저녁 1~4만원', est:25000,
+        quote:'낭만적인 분위기에서 즐기는 완벽한 마리아주', desc:'좋아하는 사람과 낭만 있는 곳에서 즐기는 페어링 와인바',
+        menus:[['트와 부라타 라구 파스타','21,000원'],['포르치니 버섯 크림 파스타','20,000원'],['이태리 까르보나라','19,000원']],
+        hours:'매일 18:00~02:00', station:'을지로3가역·충무로역', tags:['최대 12명 예약','예약금 0원','논알콜 음료'],
+        caution:'23시 넘어 가면 전화하고 오라고 해요.'},
+      {id:'sogyumo', alias:'euljiro_sogyumo', name:'소규모와인bar', tag:'조명 맛집', icon:'wine', kind:'와인바', land:'을지로3가', score:4.8, cnt:177, price:'저녁 1~3만원', est:20000,
+        quote:'프랑스 가정집을 닮은 아늑한 와인바', desc:'프랑스 가정집을 연상하는 소규모 와인바. 조명이 예뻐요.',
+        menus:[], hours:'매일 18:00~24:00', station:'을지로3가역·을지로4가역', tags:['단체 예약','주차','콜키지'],
+        caution:'연말이라 크리스마스 기간 예약 공지가 있어요. 미리 예약하는 게 좋아요.'},
+      {id:'jinndarle', alias:'jinndarle', name:'을지로진달래', tag:'별점 5.0', icon:'glass', kind:'와인바', land:'을지로3가', score:5.0, cnt:66, price:'저녁 1~2만원', est:15000,
+        quote:'아지트 같은 와인바', desc:'골목 3층에 숨은 아지트 같은 와인바예요.',
+        menus:[], hours:'화~목 18:30~23:30 · 일·월 휴무', station:'을지로3가역·을지로4가역', tags:['최대 6명 예약','대관'],
+        caution:'목요일은 23:30에 닫아요.'},
+      {id:'wataru', alias:'wataru', name:'와타루', tag:'일본 감성', icon:'lantern', kind:'이자카야', land:'을지로3가', score:4.8, cnt:407, price:'저녁 2~4만원', est:25000,
+        quote:'을지로에서 만나는 일본 현지 감성의 이자카야', desc:'일본 여행 같은 저녁을 선물하는 이자카야',
+        menus:[], hours:'화~토 17:00~02:00 · 월요일 휴무', station:'을지로3가역·충무로역', tags:['최대 4명 예약','예약금 0원','케이크 반입'],
+        caution:'이자카야라 생선 안주가 있을 수 있어요. 고기·튀김 위주로 시키면 돼요.'}
     ]
   };
-  var TIME = {r1:'19:00', r2:'21:00'};
-  var state = {r1:'yukjeom', r2:'chwihyang', open:{r1:null, r2:null}, todo:{}};
-  try { var sv = JSON.parse(localStorage.getItem('euljiro-app') || 'null'); if (sv) { state.r1 = sv.r1 || state.r1; state.r2 = sv.r2 || state.r2; state.todo = sv.todo || {}; } } catch(e) {}
-  function save(){ try { localStorage.setItem('euljiro-app', JSON.stringify({r1:state.r1, r2:state.r2, todo:state.todo})); } catch(e) {} }
-  function find(k, id){ return PLACES[k].filter(function(p){ return p.id === id; })[0]; }
-  function man(n){ return (Math.round(n/5000)*5000/10000).toString().replace(/\.0$/,'') + '만'; }
-  var CHECK = '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7l3 3 5-6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  var st = {r1:null, r2:null, name:'', todo:{}, voters:[]};
+  try { var s = JSON.parse(localStorage.getItem('euljiro-v2') || 'null'); if (s) { st.r1 = s.r1; st.r2 = s.r2; st.name = s.name || ''; st.todo = s.todo || {}; } } catch(e) {}
+  function save(){ try { localStorage.setItem('euljiro-v2', JSON.stringify({r1:st.r1, r2:st.r2, name:st.name, todo:st.todo})); } catch(e) {} }
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function find(k, id){ return P[k].filter(function(p){ return p.id === id; })[0]; }
+  function man(n){ return (Math.round(n/5000)*5000/10000).toString().replace(/\.0$/,'') + '만 원'; }
+  var $ = function(id){ return document.getElementById(id); };
+
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch(e) {} }
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.hidden = true; }, 2200); }
+  function confetti(from){
+    if (calm) return;
+    var r = from.getBoundingClientRect(), cols = ['#8ec2ff','#2b6fd6','#d6e9ff','#25282f','#5fa4f5'];
+    for (var i = 0; i < 22; i++) {
+      var c = document.createElement('i'); c.className = 'confetti';
+      c.style.left = (r.left + r.width / 2) + 'px'; c.style.top = (r.top + 8) + 'px';
+      c.style.background = cols[i % cols.length];
+      var ang = (Math.PI * (0.15 + 0.7 * (i / 21))), dist = 90 + (i * 37 % 80);
+      c.style.setProperty('--dx', (Math.cos(ang) * dist * (i % 2 ? 1 : -1)) + 'px');
+      c.style.setProperty('--dy', (-Math.sin(ang) * dist - 40) + 'px');
+      c.style.setProperty('--rot', (i * 47 % 360) + 'deg');
+      document.body.appendChild(c); setTimeout(function(el){ el.remove(); }.bind(null, c), 1100);
+    }
+  }
+  var ORDER = ['home','r1','r2','done','all'], cur = null;
+  function go(s){
+    var dir = cur === null ? '' : (ORDER.indexOf(s) >= ORDER.indexOf(cur) ? 'in-fwd' : 'in-back');
+    ORDER.forEach(function(x){ var el = $('s-' + x); el.hidden = x !== s; el.classList.remove('in-fwd','in-back'); });
+    var el = $('s-' + s);
+    if (dir && !calm) { void el.offsetWidth; el.classList.add(dir); }
+    var bar = el.querySelector('.bar i');
+    if (bar && !calm) { var w = bar.style.width; bar.style.transition = 'none'; bar.style.width = s === 'r2' ? '50%' : '0%'; void bar.offsetWidth; bar.style.transition = ''; requestAnimationFrame(function(){ bar.style.width = w; }); }
+    cur = s;
+    window.scrollTo(0, 0);
+    if (s === 'home') renderHome();
+    if (s === 'done') renderDone();
+    if (s === 'all') loadVotes();
+  }
 
   function renderOpts(k){
-    var box = document.getElementById('opts-' + k);
-    box.innerHTML = PLACES[k].map(function(p){
-      var on = state[k] === p.id, open = state.open[k] === p.id;
+    $('opts-' + k).innerHTML = P[k].map(function(p){
+      var on = st[k] === p.id;
       return '<div class="opt' + (on ? ' on' : '') + '">' +
-        '<button type="button" class="opt-head" id="o-' + p.id + '" data-k="' + k + '" data-id="' + p.id + '" aria-expanded="' + open + '" aria-pressed="' + on + '">' +
-          '<span class="nm"><b>' + p.name + '</b><small>' + p.sub + '</small></span>' +
-          '<span class="tag">' + p.tag + '</span>' +
-          '<span class="check" aria-hidden="true">' + CHECK + '</span>' +
+        '<button type="button" class="sel" data-k="' + k + '" data-id="' + p.id + '" aria-pressed="' + on + '">' +
+          '<span class="tile t-' + p.icon + '" aria-hidden="true">' + ICON[p.icon] + '</span>' +
+          '<span class="nm"><b>' + p.name + (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') + '</b>' +
+            '<small class="rate"><span class="sc"><span class="star" aria-hidden="true">★</span> <b>' + p.score.toFixed(1) + '</b> (' + p.cnt.toLocaleString() + ')</span> · ' + p.kind + ' · ' + p.land + '</small>' +
+            '<small class="pr">' + p.price + '<span class="ok4">목 4명 가능</span></small></span>' +
+          '<span class="ck"><svg width="22" height="22"><use href="#ck"/></svg></span>' +
         '</button>' +
-        '<div class="opt-body"' + (open ? '' : ' hidden') + '>' +
-          '<p>' + p.mood + '</p>' +
-          '<div class="prices">' + p.prices.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
-          '<p class="row plus"><b aria-label="좋은 점">+</b><span>' + p.plus + '</span></p>' +
-          '<p class="row minus"><b aria-label="걸리는 점">!</b><span>' + p.minus + '</span></p>' +
-          '<div class="meta"><span>' + p.wait + ' · 1인 약 ' + man(p.est) + ' 원</span><a href="' + p.url + '" target="_blank" rel="noopener">후기 보기</a></div>' +
-        '</div></div>';
+        '<button type="button" class="info" data-k="' + k + '" data-id="' + p.id + '">자세히</button>' +
+      '</div>';
     }).join('');
-    document.getElementById('next-' + k).disabled = !state[k];
+    $('ok-' + k).disabled = !st[k];
   }
 
-  function renderSum(){
-    var a = find('r1', state.r1), b = find('r2', state.r2);
-    document.getElementById('sum-total').textContent = man(a.est + b.est);
-    document.getElementById('home-budget').textContent = '약 ' + man(a.est + b.est);
-    document.getElementById('home-r1').textContent = a.name;
-    document.getElementById('home-r2').textContent = b.name;
-    document.getElementById('sum-list').innerHTML = [['1차', a, 'r1'], ['2차', b, 'r2']].map(function(x){
-      return '<div class="sum-row"><span class="k">' + x[0] + '</span><span class="v"><b>' + x[1].name + '</b><small>' + TIME[x[2]] + ' · ' + x[1].sub + '</small></span><span class="w">약 ' + man(x[1].est) + '</span></div>';
-    }).join('');
-    document.getElementById('copy-text').textContent =
-      '내일(목) 모임 장소 정리했어요!\n' +
-      '1차 ' + TIME.r1 + ' ' + a.name + ' (' + a.sub + ')\n' +
-      '2차 ' + TIME.r2 + ' ' + b.name + ' (' + b.sub + ')\n' +
-      '1인 ' + man(a.est + b.est) + ' 원 안팎 예상이에요. 생선이랑 곱창은 뺐어요.\n' +
-      '괜찮으시면 바로 예약할게요.';
+  function pick(k, id){
+    var was = st[k];
+    st[k] = id; save(); buzz(8); renderOpts(k);
+    var row = document.querySelector('#opts-' + k + ' .sel[data-id="' + id + '"]');
+    if (row) { row.parentNode.classList.add('pop'); row.focus({preventScroll:true}); }
+    if (!was) { var ok = $('ok-' + k); ok.classList.remove('ready'); void ok.offsetWidth; ok.classList.add('ready'); }
   }
 
-  function show(s){
-    ['home','r1','r2','sum'].forEach(function(x){
-      document.getElementById('s-' + x).hidden = x !== s;
-      var t = document.getElementById('t-' + x);
-      if (x === s) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
+  function openSheet(html){
+    var sh = $('sheet'), d = $('dim');
+    sh.innerHTML = '<div class="grab"></div>' + html;
+    sh.hidden = false; d.hidden = false;
+    requestAnimationFrame(function(){ sh.classList.add('show'); d.classList.add('show'); });
+    sh.scrollTop = 0;
+    var f = sh.querySelector('input') || sh.querySelector('h3'); if (f) { if (f.tagName === 'H3') f.setAttribute('tabindex', '-1'); setTimeout(function(){ f.focus({preventScroll:true}); }, 280); }
+  }
+  function closeSheet(){
+    var sh = $('sheet'), d = $('dim');
+    sh.classList.remove('show'); d.classList.remove('show');
+    setTimeout(function(){ sh.hidden = true; d.hidden = true; }, 280);
+  }
+
+  function detail(k, id){
+    var p = find(k, id), on = st[k] === id;
+    openSheet('<div class="sh-top"><span class="tile big t-' + p.icon + '" aria-hidden="true">' + ICON[p.icon] + '</span>' +
+        '<div><h3 id="sheet-h">' + p.name + '</h3><p class="sub"><span class="star" aria-hidden="true">★</span> <b>' + p.score.toFixed(1) + '</b> (' + p.cnt.toLocaleString() + ') · ' + p.kind + ' · ' + p.land + '</p></div></div>' +
+      '<p class="quote">“' + p.quote + '”</p>' +
+      '<p>' + p.desc + '</p>' +
+      '<div class="prices"><span>' + p.price + '</span><span>1인 약 ' + man(p.est) + '</span><span>12/17 4명 예약 가능</span></div>' +
+      (p.menus.length ? '<div class="menu"><p class="mh">대표 메뉴</p>' + p.menus.map(function(m){ return '<div class="mrow"><span>' + m[0] + '</span><b>' + m[1] + '</b></div>'; }).join('') + '</div>' : '') +
+      '<div class="info-list"><div><span>영업</span><b>' + p.hours + '</b></div><div><span>역</span><b>' + p.station + '</b></div></div>' +
+      '<div class="chips">' + p.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
+      '<div class="pm"><b>참고</b><span>' + p.caution + '</span></div>' +
+      '<a class="ct-link" href="' + CT + p.alias + '" target="_blank" rel="noopener">캐치테이블에서 보기·예약 ›</a>' +
+      '<button class="pill block" type="button" id="sheet-pick" data-k="' + k + '" data-id="' + id + '">' + (on ? '이미 골랐어요' : '여기로 고르기') + '</button>' +
+      '<button class="pill block light" type="button" id="sheet-close">닫기</button>');
+  }
+
+  function askName(after){
+    openSheet('<h3 id="sheet-h">이름을 알려 주세요</h3><p class="sub">모두의 선택에 이 이름으로 올라가요.</p>' +
+      '<label class="field"><span class="small">이름 또는 별명 (10자까지)</span><input id="name-in" maxlength="10" autocomplete="nickname" placeholder="예) 성훈" value="' + esc(st.name) + '"></label>' +
+      '<button class="pill block" type="button" id="name-ok">확인</button>' +
+      '<button class="pill block light" type="button" id="sheet-close">닫기</button>');
+    askName._after = after;
+  }
+
+  function ring(n){
+    var r = 22, c = 2 * Math.PI * r, f = Math.min(n / TOTAL, 1);
+    return '<span class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="' + r + '" fill="none" stroke="#e7eaef" stroke-width="5"/>' +
+      '<circle class="arc" cx="26" cy="26" r="' + r + '" fill="none" stroke="#8ec2ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 ' + c + '" data-to="' + (c * f) + ' ' + c + '"/></svg>' +
+      '<span>' + n + '<small>/' + TOTAL + '</small></span></span>';
+  }
+
+  function renderHome(){
+    var a = st.r1 && find('r1', st.r1), b = st.r2 && find('r2', st.r2);
+    if (a && b) { $('mine-t').textContent = a.name + ' → ' + b.name; $('mine-s').textContent = '내 선택 · 1인 약 ' + man(a.est + b.est); }
+    var n = st.voters.length;
+    $('home-count').textContent = n + '/' + TOTAL + '명 골랐어요';
+    $('all-n').textContent = n + '/' + TOTAL;
+    Object.keys(st.todo).forEach(function(id){ var el = $(id); if (el) el.setAttribute('aria-pressed', String(!!st.todo[id])); });
+  }
+
+  function renderDone(){
+    var a = find('r1', st.r1), b = find('r2', st.r2);
+    $('done-budget').textContent = '약 ' + man(a.est + b.est);
+    $('done-list').innerHTML = [['1차 19:00', a], ['2차 21:00', b]].map(function(x){
+      return '<div class="pickcard"><span class="tx"><small>' + x[0] + '</small><b>' + x[1].name + '</b><small>★ ' + x[1].score.toFixed(1) + ' · ' + x[1].kind + ' · ' + x[1].price + '</small></span>' +
+        '<span class="end" style="font-weight:800">약 ' + man(x[1].est) + '</span></div>';
+    }).join('');
+    $('send').textContent = st.name ? st.name + ' 이름으로 투표 보내기' : '투표 보내기';
+  }
+
+  function fillRings(){
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      document.querySelectorAll('#s-all .arc').forEach(function(a){ a.setAttribute('stroke-dasharray', a.getAttribute('data-to')); });
+    }); });
+  }
+  function renderAll(){
+    var v = st.voters, big = $('all-big');
+    big.textContent = v.length; big.classList.remove('count'); void big.offsetWidth; big.classList.add('count');
+    var ppl = v.map(function(x){ return '<div class="person done"><span class="dot"><svg width="16" height="16" stroke="#fff"><use href="#ck"/></svg></span><span class="nm">' + esc(x.name) + '</span></div>'; });
+    for (var i = v.length; i < TOTAL; i++) ppl.push('<div class="person"><span class="dot"></span><span class="nm">아직</span></div>');
+    $('people').innerHTML = ppl.join('');
+    ['r1','r2'].forEach(function(k){
+      var rows = P[k].map(function(p){
+        var who = v.filter(function(x){ return x[k] === p.id; }).map(function(x){ return esc(x.name); });
+        return {p:p, who:who};
+      }).sort(function(a, b){ return b.who.length - a.who.length; });
+      var top = rows[0] && rows[0].who.length ? rows[0].who.length : -1;
+      $('tally-' + k).innerHTML = rows.map(function(r){
+        return '<div class="pickcard"><span class="tx"><b>' + r.p.name + (r.who.length === top ? '<span class="lead">1등</span>' : '') + '</b>' +
+          '<span class="who">' + (r.who.length ? r.who.join(', ') : '아직 아무도 안 골랐어요') + '</span></span>' + ring(r.who.length) + '</div>';
+      }).join('');
     });
-    if (s === 'sum' || s === 'home') renderSum();
-    var sc = document.getElementById('s-' + s); if (sc) sc.scrollTop = 0;
+    fillRings();
+  }
+
+  function loadVotes(){
+    $('all-note').textContent = '불러오는 중이에요';
+    return fetch(API + '/votes', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+      st.voters = j.voters || []; renderAll(); renderHome();
+      $('all-note').textContent = '새로고침 버튼을 누르면 최신 선택을 다시 불러와요.';
+    }).catch(function(){ $('all-note').textContent = '불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.'; });
+  }
+
+  function send(){
+    if (!st.name) { askName(send); return; }
+    var btn = $('send'); btn.disabled = true; btn.textContent = '보내는 중이에요';
+    fetch(API + '/vote', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:st.name, r1:st.r1, r2:st.r2})})
+      .then(function(r){ return r.json(); }).then(function(j){
+        btn.disabled = false;
+        if (!j.ok) { toast('보내지 못했어요. 다시 눌러 주세요.'); renderDone(); return; }
+        st.voters = j.voters; buzz([12, 40, 12]); confetti(btn); toast('투표를 보냈어요');
+        setTimeout(function(){ go('all'); }, calm ? 0 : 550);
+      }).catch(function(){ btn.disabled = false; renderDone(); toast('보내지 못했어요. 인터넷 연결을 확인해 주세요.'); });
   }
 
   document.addEventListener('click', function(e){
-    var h = e.target.closest('.opt-head');
-    if (h){
-      var k = h.dataset.k, id = h.dataset.id;
-      state[k] = id;
-      state.open[k] = state.open[k] === id ? null : id;
-      save(); renderOpts(k);
-      var again = document.getElementById('o-' + id); if (again) again.focus();
-      return;
+    var t;
+    if ((t = e.target.closest('.sel'))) { pick(t.dataset.k, t.dataset.id); return; }
+    if ((t = e.target.closest('.info'))) { buzz(5); detail(t.dataset.k, t.dataset.id); return; }
+    if ((t = e.target.closest('#sheet-pick'))) { pick(t.dataset.k, t.dataset.id); closeSheet(); return; }
+    if ((t = e.target.closest('.mascot'))) { t.classList.remove('wave'); void t.getBoundingClientRect(); t.classList.add('wave'); buzz(6); setTimeout(function(){ t.classList.remove('wave'); }, 700); return; }
+    if (e.target.closest('#sheet-close') || e.target.id === 'dim') { closeSheet(); return; }
+    if (e.target.closest('#name-ok')) {
+      var v = ($('name-in').value || '').trim().slice(0, 10);
+      if (!v) { $('name-in').focus(); return; }
+      st.name = v; save(); closeSheet(); renderDone(); if (askName._after) setTimeout(askName._after, 300); return;
     }
-    var t = e.target.closest('.tabs button'); if (t){ show(t.dataset.s); return; }
-    var td = e.target.closest('.todo');
-    if (td){ var on = td.getAttribute('aria-pressed') !== 'true'; td.setAttribute('aria-pressed', String(on)); state.todo[td.id] = on; save(); }
+    if ((t = e.target.closest('[data-go]'))) { go(t.dataset.go); return; }
+    if ((t = e.target.closest('.todo'))) { var on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', String(on)); st.todo[t.id] = on; save(); return; }
   });
-  document.getElementById('go-pick').addEventListener('click', function(){ show('r1'); });
-  document.getElementById('next-r1').addEventListener('click', function(){ show('r2'); });
-  document.getElementById('next-r2').addEventListener('click', function(){ show('sum'); });
-  document.getElementById('restart').addEventListener('click', function(){ show('r1'); });
-  document.getElementById('copy-btn').addEventListener('click', function(){
-    var txt = document.getElementById('copy-text').textContent, toast = document.getElementById('toast');
-    function fallback(){ var r = document.createRange(); r.selectNodeContents(document.getElementById('copy-text')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); toast.textContent = '문구를 선택해 두었어요. 길게 눌러 복사해 주세요.'; }
-    try {
-      navigator.clipboard.writeText(txt).then(function(){ toast.textContent = '복사했어요. 단톡에 붙여 넣으면 돼요.'; }, fallback);
-    } catch(e){ fallback(); }
+  $('start').addEventListener('click', function(){ go('r1'); });
+  $('row-mine').addEventListener('click', function(){ go(st.r1 && st.r2 ? 'done' : 'r1'); });
+  $('row-all').addEventListener('click', function(){ go('all'); });
+  $('go-all').addEventListener('click', function(){ go('all'); });
+  $('ok-r1').addEventListener('click', function(){ go('r2'); });
+  $('ok-r2').addEventListener('click', function(){ go('done'); });
+  $('send').addEventListener('click', send);
+  $('refresh').addEventListener('click', loadVotes);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !$('sheet').hidden) closeSheet();
+    if (e.key === 'Enter' && e.target.id === 'name-in') $('name-ok').click();
   });
 
-  Object.keys(state.todo).forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('aria-pressed', String(!!state.todo[id])); });
-  renderOpts('r1'); renderOpts('r2'); show('home');
+  renderOpts('r1'); renderOpts('r2'); go('home'); loadVotes();
 })();
 </script>
 </body>
