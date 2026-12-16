@@ -547,10 +547,14 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
   }
 
   function renderHome(){
-    var a = st.r1 && find('r1', st.r1), b = st.r2 && find('r2', st.r2);
+    // 투표를 실제로 보낸 경우(서버 명단에 내 이름이 있을 때)만 '내 선택'으로 보여 줌
+    var mineV = st.name ? st.voters.filter(function(x){ return x.name === st.name; })[0] : null;
+    var a = mineV && find('r1', mineV.r1), b = mineV && find('r2', mineV.r2);
     var mine = $('mine-t');
     if (a && b) { mine.innerHTML = '내 선택 <b>' + a.name + '</b> → <b>' + b.name + '</b>'; $('start').textContent = '다시 고르기'; }
-    var n = st.voters.length, me = st.name && st.voters.some(function(x){ return x.name === st.name; });
+    else if (st.r1 || st.r2) { mine.textContent = '고르던 코스가 있어요. 투표는 아직 안 보냈어요.'; $('start').textContent = '이어서 고르기'; }
+    else { mine.textContent = '1차 고기, 2차 한잔. 한 곳씩 골라 주세요.'; $('start').textContent = '코스 고르기'; }
+    var n = st.voters.length, me = !!mineV;
     $('all-n').textContent = n + '/' + TOTAL;
     $('all-s').textContent = n ? (me ? '내 투표 포함 ' + n + '명이 골랐어요' : n + '명이 골랐어요') : '아직 아무도 안 골랐어요';
     Object.keys(st.todo).forEach(function(id){ var el = $(id); if (el) el.setAttribute('aria-pressed', String(!!st.todo[id])); });
