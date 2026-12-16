@@ -49,6 +49,17 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
 .pill[disabled]{background:var(--off);cursor:not-allowed}
 .pill.light{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 
+/* 간결한 홈 */
+#s-home{justify-content:center;gap:14px;min-height:calc(100vh - 40px)}
+.home-hero{position:relative;border-radius:32px;padding:30px 24px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background-color:var(--sky2);
+  background-image:linear-gradient(rgba(43,111,214,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(43,111,214,.09) 1px,transparent 1px);background-size:20px 20px}
+.home-hero .date{margin:0;font-size:13px;font-weight:700;color:var(--skyText)}
+.home-hero h1{margin:4px 0 0;font-size:34px;font-weight:900;line-height:1.2;letter-spacing:-0.02em}
+.home-hero .mascot{width:150px;height:170px;margin:8px 0 2px}
+.home-hero .mine{margin:0 0 14px;font-size:14px;color:var(--sub2)}
+.home-hero .mine b{color:var(--ink);font-weight:800}
+.home-hero .pill{width:100%}
+
 /* 목록 카드 */
 .list{display:flex;flex-direction:column;gap:10px}
 .rowcard{background:var(--card);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;width:100%}
@@ -249,47 +260,17 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
 
   <!-- 홈 -->
   <section class="screen" id="s-home">
-    <div class="top">
-      <button class="streak" type="button" id="go-all">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#8ec2ff"/></svg>
-        <span id="home-count">0/4명 골랐어요</span><span class="chev" aria-hidden="true">›</span>
-      </button>
-      <span class="iconbtn bell" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#c3c9d2"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 16a2 2 0 0 0 4 0z"/></svg></span>
-    </div>
-
-    <div class="hero">
-      <h1>목요일 을지로 코스</h1>
-      <p class="meta">12월 17일 목 · 19시 · 4명</p>
-      <button class="pill" type="button" id="start">코스 고르기
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="#fff"/></svg>
-      </button>
+    <div class="home-hero">
+      <p class="date">12월 17일 목요일 · 19시 · 4명</p>
+      <h1>목요일<br>을지로 한잔</h1>
       <svg class="mascot" aria-hidden="true"><use href="#yeontan"/></svg>
+      <p class="mine" id="mine-t">1차 고기, 2차 한잔. 한 곳씩 골라 주세요.</p>
+      <button class="pill block" type="button" id="start">코스 고르기</button>
     </div>
-
-    <div class="list">
-      <button class="rowcard" type="button" id="row-mine">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b6fd6" stroke-width="2.2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <span class="tx"><b id="mine-t">아직 안 골랐어요</b><small id="mine-s">1차와 2차를 하나씩 골라 주세요</small></span>
-        <span class="chev" aria-hidden="true">›</span>
-      </button>
-      <button class="rowcard" type="button" id="row-all">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b6fd6" stroke-width="2.2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-4 4-4s3 1 3 3"/></svg></span>
-        <span class="tx"><b>모두의 선택</b><small id="all-s">누가 어디를 골랐는지 볼 수 있어요</small></span>
-        <span class="end" id="all-n">0/4</span>
-      </button>
-    </div>
-
-    <div>
-      <p class="say-h"><svg aria-hidden="true"><use href="#yeontan-s"/></svg>연탄이의 한마디</p>
-      <div class="bubble"><b>캐치테이블에서 목요일 4명 예약되는 곳만 골랐어요!</b><small>별점·저녁 가격대는 12/16 캐치테이블 기준이에요.</small></div>
-    </div>
-
-    <div class="box">
-      <button class="todo" type="button" id="todo-1" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">1차 캐치테이블로 19시 4명 예약하기</span></button>
-      <button class="todo" type="button" id="todo-2" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">2차 21시 4명 예약하기</span></button>
-      <button class="todo" type="button" id="todo-3" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">생선 안 나오는 메뉴로 시키기</span></button>
-    </div>
-    <p class="small">후보에서 뺀 곳: 마호·코요(사시미가 주메뉴), 산청숯불가든(목요일 예약 마감), 드므(목요일 4명 자리 없음)</p>
+    <button class="rowcard" type="button" id="row-all">
+      <span class="tx"><b>모두의 선택</b><small id="all-s">누가 어디를 골랐는지 볼 수 있어요</small></span>
+      <span class="end" id="all-n">0/4</span><span class="chev" aria-hidden="true">›</span>
+    </button>
   </section>
 
   <!-- 1차 -->
@@ -321,10 +302,6 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
       <p class="small">1인 어림 예산 <b id="done-budget" style="color:#23262d">약 5만 원</b></p>
     </div>
     <div class="list" id="done-list"></div>
-    <div>
-      <p class="say-h"><svg aria-hidden="true"><use href="#yeontan-s"/></svg>연탄이의 한마디</p>
-      <div class="bubble"><b>투표를 보내면 모두의 선택에 이름이 올라가요.</b><small>나중에 다시 골라서 보내도 내 표만 바뀌어요.</small></div>
-    </div>
     <div class="bottom"><button class="pill block" type="button" id="send">투표 보내기</button></div>
   </section>
 
@@ -342,6 +319,12 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
     <p class="sec">2차</p>
     <div class="list" id="tally-r2"></div>
     <p class="small" id="all-note">불러오는 중이에요</p>
+    <p class="sec">가기 전에 할 일</p>
+    <div class="box">
+      <button class="todo" type="button" id="todo-1" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">1차 캐치테이블로 19시 4명 예약하기</span></button>
+      <button class="todo" type="button" id="todo-2" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">2차 21시 4명 예약하기</span></button>
+      <button class="todo" type="button" id="todo-3" aria-pressed="false"><span class="tick"><svg width="14" height="14"><use href="#ck"/></svg></span><span class="t">생선 안 나오는 메뉴로 시키기</span></button>
+    </div>
     <div class="bottom"><button class="pill block" type="button" data-go="home">돌아가기</button></div>
   </section>
 </div>
@@ -354,6 +337,7 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
 <script>
 (function(){
   var API = 'https://euljiro-vote.zkxks1004.workers.dev';
+  var ROOM = /[?&]room=qa\b/.test(location.search) ? '?room=qa' : '';
   var SITE = 'https://zkxks1004-eng.github.io/euljiro-night/';
   var TOTAL = 4;
 
@@ -532,10 +516,11 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
 
   function renderHome(){
     var a = st.r1 && find('r1', st.r1), b = st.r2 && find('r2', st.r2);
-    if (a && b) { $('mine-t').textContent = a.name + ' → ' + b.name; $('mine-s').textContent = '내 선택 · 1인 약 ' + man(a.est + b.est); }
-    var n = st.voters.length;
-    $('home-count').textContent = n + '/' + TOTAL + '명 골랐어요';
+    var mine = $('mine-t');
+    if (a && b) { mine.innerHTML = '내 선택 <b>' + a.name + '</b> → <b>' + b.name + '</b>'; $('start').textContent = '다시 고르기'; }
+    var n = st.voters.length, me = st.name && st.voters.some(function(x){ return x.name === st.name; });
     $('all-n').textContent = n + '/' + TOTAL;
+    $('all-s').textContent = n ? (me ? '내 투표 포함 ' + n + '명이 골랐어요' : n + '명이 골랐어요') : '아직 아무도 안 골랐어요';
     Object.keys(st.todo).forEach(function(id){ var el = $(id); if (el) el.setAttribute('aria-pressed', String(!!st.todo[id])); });
   }
 
@@ -576,7 +561,7 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
 
   function loadVotes(){
     $('all-note').textContent = '불러오는 중이에요';
-    return fetch(API + '/votes', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+    return fetch(API + '/votes' + ROOM, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
       st.voters = j.voters || []; renderAll(); renderHome();
       $('all-note').textContent = '새로고침 버튼을 누르면 최신 선택을 다시 불러와요.';
     }).catch(function(){ $('all-note').textContent = '불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.'; });
@@ -585,7 +570,7 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
   function send(){
     if (!st.name) { askName(send); return; }
     var btn = $('send'); btn.disabled = true; btn.textContent = '보내는 중이에요';
-    fetch(API + '/vote', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:st.name, r1:st.r1, r2:st.r2})})
+    fetch(API + '/vote' + ROOM, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:st.name, r1:st.r1, r2:st.r2})})
       .then(function(r){ return r.json(); }).then(function(j){
         btn.disabled = false;
         if (!j.ok) { toast('보내지 못했어요. 다시 눌러 주세요.'); renderDone(); return; }
@@ -610,9 +595,7 @@ a{color:var(--skyText);font-weight:700;text-decoration:none}
     if ((t = e.target.closest('.todo'))) { var on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', String(on)); st.todo[t.id] = on; save(); return; }
   });
   $('start').addEventListener('click', function(){ go('r1'); });
-  $('row-mine').addEventListener('click', function(){ go(st.r1 && st.r2 ? 'done' : 'r1'); });
   $('row-all').addEventListener('click', function(){ go('all'); });
-  $('go-all').addEventListener('click', function(){ go('all'); });
   $('ok-r1').addEventListener('click', function(){ go('r2'); });
   $('ok-r2').addEventListener('click', function(){ go('done'); });
   $('send').addEventListener('click', send);
